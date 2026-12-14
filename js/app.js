@@ -53,8 +53,14 @@
     updateWsProgress();
   }
 
+  let activeDmdGame = null;
+
   // ==================== 路由切換 ====================
   function navigate(view, sub) {
+    if (view !== "play" && activeDmdGame) {
+      activeDmdGame.destroy?.();
+      activeDmdGame = null;
+    }
     document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
     const target = document.getElementById(`view-${view}`) || document.getElementById("view-home");
     target.classList.add("active");
@@ -63,7 +69,10 @@
       a.classList.toggle("active", a.dataset.nav === view);
     });
 
-    if (view === "learn") {
+    if (view === "play") {
+      activeDmdGame = window.DmdPlayableGame.mount(document.getElementById("dmdPlayMount"));
+      location.hash = "#play";
+    } else if (view === "learn") {
       if (sub && CHAPTERS.some(c => c.id === sub)) appState.learnChId = sub;
       renderLearn();
       location.hash = `#learn/${appState.learnChId}`;
@@ -84,7 +93,7 @@
   function initHashRoute() {
     const h = (location.hash || "#home").replace(/^#/, "");
     const [view, sub] = h.split("/");
-    if (["home", "learn", "workshop", "review"].includes(view)) {
+    if (["home", "play", "learn", "workshop", "review"].includes(view)) {
       navigate(view, sub);
     } else {
       navigate("home");
@@ -110,10 +119,15 @@
           <span class="pill-tag purple">🤖 ${pr.aiPrompts.length} 組 3D 提示詞</span>
         </div>
         <div class="btn-row" style="margin-top:8px;">
+          ${pr.id === "dmd" ? `<button class="btn btn-sm btn-primary" data-play-dmd="1">🎮 完整線上試玩</button>` : ""}
           <button class="btn btn-sm" data-read-preset="${pr.id}">📖 對照學習</button>
           <button class="btn btn-sm btn-yellow" data-load-preset="${pr.id}">📥 載入工作坊改寫</button>
         </div>
       </div>`).join("");
+
+    pGrid.querySelectorAll("[data-play-dmd]").forEach(b => {
+      b.addEventListener("click", () => navigate("play"));
+    });
 
     pGrid.querySelectorAll("[data-read-preset]").forEach(b => {
       b.addEventListener("click", () => {

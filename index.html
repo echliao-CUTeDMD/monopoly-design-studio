@@ -25,6 +25,7 @@
 
       <nav class="site-nav" aria-label="主導覽列">
         <a class="nav-link active" href="#home" data-nav="home">認識專題</a>
+        <a class="nav-link" href="#play" data-nav="play">🎮 線上試玩（數媒版）</a>
         <a class="nav-link" href="#learn/theme" data-nav="learn">逐章學習</a>
         <a class="nav-link" href="#workshop/plan" data-nav="workshop">我的大富翁工作坊</a>
         <a class="nav-link" href="#review" data-nav="review">交件檢查與匯出</a>
@@ -47,9 +48,10 @@
             參考設計工作坊學習架構，從「校園畢業學分戰」、「台灣環島夜市旅」到「奇幻王國建城」，帶你一步步完成規則改良、20 格環狀圖板設計、經濟平衡試算、AI 3D 列印提示詞生成與即時擲骰試玩！
           </p>
           <div class="btn-row">
-            <button class="btn btn-primary" data-nav="learn">📖 開始 8 章互動學習</button>
-            <button class="btn btn-yellow" data-nav="workshop">🎲 進入工作坊＆互動圖板試玩</button>
-            <button class="btn" data-nav="review">✅ 檢核與多格式匯出</button>
+            <button class="btn btn-primary" data-nav="play">🎮 線上試玩：數媒畢製大富翁</button>
+            <button class="btn btn-yellow" data-nav="learn">📖 開始 8 章互動學習</button>
+            <button class="btn btn-green" data-nav="workshop">✍️ 進入我的工作坊</button>
+            <button class="btn" data-nav="review">✅ 檢核與匯出</button>
           </div>
         </div>
 
@@ -124,6 +126,11 @@
           <div id="homeMiniBoardMount"></div>
         </div>
       </div>
+    </section>
+
+    <!-- ===== 視圖一B：線上試玩（數媒系專屬完整可玩版） ===== -->
+    <section id="view-play" class="view-section">
+      <div id="dmdPlayMount"></div>
     </section>
 
     <!-- ===== 視圖二：逐章學習 ===== -->
@@ -287,6 +294,7 @@
 
   <script src="./js/data.js"></script>
   <script src="./js/board.js"></script>
+  <script src="./js/dmdgame.js"></script>
   <script src="./js/promptlab.js"></script>
   <script src="./js/export.js"></script>
   <script src="./js/app.js"></script>
